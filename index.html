@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ольга Савельева — Интерактивное портфолио методиста-разработчика</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение шрифтов Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-blue: #2563eb;
+      --accent-emerald: #059669;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Скрытие полосы прокрутки в мобильном меню вкладок */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Плавная анимация появления вкладок и карточек */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel-animate {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    /* Стили ЖК-экрана для встроенного мини-тренажёра */
+    .mini-lcd {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Стили для аккуратного экспорта в PDF через печать браузера */
+    @media print {
+      header, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .tab-section {
+        display: block !important;
+        margin-bottom: 24px !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ШАПКА И НАВИГАЦИЯ ПО РАЗДЕЛАМ ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Идентификация кандидата -->
+        <div class="flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+              ОС
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base tracking-tight">Ольга Савельева</span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  8+ лет в L&amp;D и EdTech
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">
+                Ведущий методист-разработчик электронных курсов • IT / AI
+              </p>
+            </div>
+          </div>
+
+          <!-- Кнопка печати/PDF на экранах меньше xl -->
+          <button
+            type="button"
+            onclick="exportPortfolioPdf()"
+            class="xl:hidden px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
+            title="Сохранить в PDF"
+          >
+            Сохранить PDF
+          </button>
+        </div>
+
+        <!-- Интерактивные кнопки переключения разделов -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 xl:pb-0 shrink-0" aria-label="Разделы портфолио">
+          <button type="button" data-tab="overview" class="nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white shadow-xs">
+            Профиль и метрики
+          </button>
+          <button type="button" data-tab="cases" class="nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            Кейсы и форматы
+          </button>
+          <button type="button" data-tab="ai" class="nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            ИИ и вайбкодинг
+          </button>
+          <button type="button" data-tab="demo" class="nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span>Демо-тренажёр</span>
+          </button>
+          <button type="button" data-tab="stack" class="nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            Инструменты и контакты
+          </button>
+        </nav>
+
+        <!-- Кнопки действий на широком экране (xl+) -->
+        <div class="hidden xl:flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="exportPortfolioPdf()"
+            class="px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Сохранить PDF</span>
+          </button>
+          <button
+            type="button"
+            data-tab="stack"
+            class="nav-tab-trigger px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer shadow-xs whitespace-nowrap"
+          >
+            Контакты
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 1: ПРОФИЛЬ, КЛЮЧЕВЫЕ МЕТРИКИ И ОПЫТ РАБОТЫ                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-overview" class="tab-section tab-panel-animate space-y-6">
+      <!-- Hero-карточка -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                Полный цикл разработки обучения
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                Инженерный бэкграунд (СПбГЭТУ «ЛЭТИ»)
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Удалённо / Гибрид • Санкт-Петербург
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Превращаю бизнес-процессы, экспертизу команд и сложные темы в понятные курсы и интерактивные тренажёры
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Более 8 лет выстраиваю обучение полного цикла в технологических и корпоративных компаниях (<strong class="text-slate-800">PIX Robotics</strong>, <strong class="text-slate-800">АО «ГНИВЦ»</strong>, <strong class="text-slate-800">АО «РОББО»</strong>) — от диагностики запроса и интервью с экспертами до сборки курсов в iSpring Suite, интерактивных HTML-тренажёров с применением ИИ и аналитики метрик эффективности.
+            </p>
+
+            <!-- Кнопки быстрого перехода по разделам -->
+            <div class="pt-1 flex flex-wrap items-center gap-3 no-print">
+              <button
+                type="button"
+                data-tab="cases"
+                class="nav-tab-trigger px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer flex items-center gap-2 shadow-xs"
+              >
+                <span>Смотреть кейсы и форматы</span>
+                <span>→</span>
+              </button>
+              <button
+                type="button"
+                data-tab="demo"
+                class="nav-tab-trigger px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+              >
+                <span>Запустить интерактивный тренажёр</span>
+              </button>
+              <button
+                type="button"
+                data-tab="ai"
+                class="nav-tab-trigger px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-sm font-semibold transition cursor-pointer"
+              >
+                Как я использую ИИ
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточка тематик и фокуса -->
+          <div class="lg:col-span-4 bg-slate-900 text-white rounded-2xl p-5 space-y-3.5">
+            <div class="text-xs font-mono-tech uppercase tracking-wider text-blue-400">
+              Тематический охват курсов
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Умею быстро погружаться в новую предметную область — от корпоративных регламентов и продуктов до ИТ и технологий:
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Онбординг и адаптация</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Бизнес-процессы и регламенты</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Продуктовое обучение</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Продажи и soft skills</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Обучение руководителей</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">Оценка и сертификация</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200">ИТ и цифровые навыки</span>
+            </div>
+            <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+              * Часть корпоративных проектов находится под NDA — с удовольствием расскажу о методике на встрече.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 карточки ключевых показателей -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Опыт в L&amp;D и EdTech</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">8+ лет</div>
+          <p class="text-xs text-slate-500 mt-1">От проектирования программ с нуля до управления направлением</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Удовлетворённость (CSI)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">9.0 / 10</div>
+          <p class="text-xs text-slate-500 mt-1">Индекс лояльности (NPS) — 65% по продуктовым и корп. курсам</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Доходимость (COR)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">85%</div>
+          <p class="text-xs text-slate-500 mt-1">Среднее завершение внутренних программ обучения сотрудников</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Масштаб внедрения</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">40 000+</div>
+          <p class="text-xs text-slate-500 mt-1">Регистраций на курсы по ПО и 300+ школ/клубов в 7 странах</p>
+        </div>
+      </div>
+
+      <!-- Опыт работы и образование в 2 колонки -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Опыт работы (7 колонок) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-blue-600"></span>
+            <span>Ключевой опыт работы</span>
+          </h2>
+
+          <div class="space-y-5">
+            <!-- Место 1 -->
+            <div class="border-l-2 border-blue-600 pl-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Старший методист (продуктовое и корпоративное обучение)</h3>
+                <span class="text-xs font-mono-tech font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Окт 2023 – н.в.</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500">ООО «Пикс роботикс» (PIX Robotics), Москва</div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Выстроила с нуля систему продуктового обучения по линейке ПО (40 000+ регистраций, CSI 9/10, NPS 65%) и систему профессиональной сертификации пользователей. Параллельно разработала и запустила линейку корпоративных курсов для сотрудников: программы онбординга, обучение внутренним процессам, руководителям и командам sales/presale.
+              </p>
+            </div>
+
+            <!-- Место 2 -->
+            <div class="border-l-2 border-slate-300 pl-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Менеджер по обучению / Методист (корпоративное обучение)</h3>
+                <span class="text-xs font-mono-tech font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Апр 2022 – Окт 2023</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500">АО «ГНИВЦ», Москва</div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Полный цикл разработки синхронных и асинхронных программ для сотрудников: hard skills (QA, разработка), soft skills и корпоративные процессы. Сборка интерактивных SCORM-курсов, видеоуроков и лонгридов, визуальный дизайн и администрирование LMS Websoft (CSI 8,6/10, COR 85%).
+              </p>
+            </div>
+
+            <!-- Место 3 -->
+            <div class="border-l-2 border-slate-300 pl-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Методист (технические и международные программы)</h3>
+                <span class="text-xs font-mono-tech font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Июл 2018 – Апр 2022</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-500">АО «РОББО», Санкт-Петербург</div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Разработка технических учебных программ, пособий и схем по робототехнике, электронике и программированию на русском и английском языках; проведение международных олимпиад и фестивалей. Программы внедрены в 300+ клубах и государственных школах в 7 странах мира.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Образование и сертификация (5 колонок) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-6 rounded-full bg-emerald-600"></span>
+              <span>Образование и квалификация</span>
+            </h2>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-mono-tech text-emerald-700 font-bold">2019 • Высшее техническое</div>
+                <div class="font-bold text-sm text-slate-900 mt-0.5">СПбГЭТУ «ЛЭТИ» им. В.И. Ульянова (Ленина)</div>
+                <div class="text-xs text-slate-600 mt-0.5">Бакалавр, Нанотехнологии и микросистемная техника</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-mono-tech text-blue-700 font-bold">2023 • Профессиональная переподготовка</div>
+                <div class="font-bold text-sm text-slate-900 mt-0.5">ООО «Нетология»</div>
+                <div class="text-xs text-slate-600 mt-0.5">Повышение квалификации «Методист онлайн-курсов»</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs font-mono-tech text-slate-500 font-bold">2019 / 2021 • Отраслевые сертификаты</div>
+                <ul class="text-xs text-slate-700 mt-1 space-y-1 list-disc pl-4">
+                  <li><strong>СПК НАНО (2019):</strong> инженер по разработке и моделированию прототипов микро- и наноразмерных электромеханических систем.</li>
+                  <li><strong>Wargaming Academy (2021):</strong> программа подготовки по специализации 3D-artist.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span><strong>Языки:</strong> Русский (родной), Английский — C1, Испанский — A1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 2: КЕЙСЫ И ФОРМАТЫ (С ИНТЕРАКТИВНОЙ ФИЛЬТРАЦИЕЙ И МОДАЛКОЙ)    -->
+    <!-- ===================================================================== -->
+    <section id="tab-cases" class="tab-section hidden tab-panel-animate space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Кейсы и форматы учебных продуктов</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Фильтруйте проекты по формату и открывайте карточки, чтобы посмотреть логику педдизайна, решения и метрики
+            </p>
+          </div>
+
+          <!-- Кнопки фильтрации кейсов (ИИ-тренажёры объединены с электронными курсами) -->
+          <div id="caseFilterBar" class="flex flex-wrap gap-1.5 no-print" role="group" aria-label="Фильтр кейсов по формату">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-900 text-white">
+              Все кейсы (5)
+            </button>
+            <button type="button" data-filter="elearning" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Электронные курсы и ИИ (3)
+            </button>
+            <button type="button" data-filter="video" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Видео и скринкасты (1)
+            </button>
+            <button type="button" data-filter="offline" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Офлайн-обучение (1)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка карточек кейсов -->
+      <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Карточки рендерятся динамически из JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 3: ГЕНЕРАТИВНЫЙ ИИ, ВАЙБКОДИНГ И АВТОМАТИЗАЦИЯ                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-ai" class="tab-section hidden tab-panel-animate space-y-6">
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-mono-tech font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            AI-Driven Instructional Design
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Как я применяю генеративный ИИ и автоматизацию в разработке обучения
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Использую нейросети и скрипты не для «генерации ради генерации», а как конвейер, который снимает до 60% рутины на этапе анализа исходных материалов, вёрстки интерактива и подготовки графики. Весь контент всегда проходит фактчекинг и живую редактуру.
+          </p>
+        </div>
+
+        <!-- Интерактивный переключатель этапов AI-пайплайна -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Левая колонка: кнопки этапов -->
+          <div class="lg:col-span-5 flex flex-col gap-2" id="aiStepsList">
+            <!-- Этапы рендерятся из JS -->
+          </div>
+
+          <!-- Правая колонка: детальный разбор выбранного этапа -->
+          <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 rounded-2xl p-5 sm:p-6 flex flex-col justify-between" id="aiStepDetailCard">
+            <!-- Содержимое подставляется при клике -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Рабочий стек ИИ-инструментов и автоматизации -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+            LLM
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Текст, логика и вайбкодинг</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Claude, Gemini:</strong> структурирование сложной техдокументации, проектирование сценариев курсов, генерация вариативных тестов и сборка интерактивных HTML-тренажёров.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
+            VIS
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Визуал и работа с материалами</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Нейросети для генерации изображений:</strong> создание иллюстраций, иконок и визуальных элементов для курсов в едином стиле, обработка расшифровок интервью с экспертами.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">
+            DEV
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Скрипты и пакетная обработка</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Python / PowerShell + вайбкодинг:</strong> автоматизация рутинных операций при оформлении презентаций (массовая замена иконок и графики), сборка автономных веб-модулей.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 4: ИНТЕРАКТИВНЫЙ ДЕМО-ТРЕНАЖЁР (ВСТРОЕННЫЙ + ССЫЛКА НА GITHUB)  -->
+    <!-- ===================================================================== -->
+    <section id="tab-demo" class="tab-section hidden tab-panel-animate space-y-6">
+      <!-- Плашка перехода на полную версию симулятора на GitHub Pages -->
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            <span>Пример вайбкодинга • Интерактивный HTML-модуль</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Учебный тренажёр: Диагностика промышленного датчика и ПЛК (4–20 мА)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Ниже можно пройти базовую проверку контура прямо на этой странице или открыть полную версию симулятора на 3 сценария неисправностей (обрыв линии, электромагнитные наводки по экрану PE, дрейф нуля датчика) с журналом диагностики и методическим паспортом.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 no-print">
+          <a
+            id="fullSimulatorLinkBtn"
+            href="https://saveleva-instr-designer.github.io/plc-simulator/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition text-center shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>Открыть полную версию (3 кейса)</span>
+            <span>↗</span>
+          </a>
+          <span id="githubLinkHint" class="text-[11px] text-slate-400 text-center">
+            Откроется в новой вкладке на GitHub Pages
+          </span>
+        </div>
+      </div>
+
+      <!-- Встроенный рабочий мини-тренажёр -->
+      <div id="miniTrainerBox" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Интерактивный симулятор в браузере</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              Задача: На вход ПЛК приходит 0.00 мА вместо 4.00 мА. Локализуйте обрыв за 2 клика
+            </h3>
+          </div>
+          <button
+            type="button"
+            id="resetMiniTrainerBtn"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer self-start sm:self-auto"
+          >
+            Сбросить стенд
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Интерактивная SVG-схема (7 колонок) — разнесены координаты внутри КК-1, чтобы ТП2 не перекрывала текст -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-3">
+            <svg viewBox="0 0 760 225" width="100%" height="auto" class="w-full h-auto select-none" role="img" aria-label="Мини-схема диагностики датчика и ПЛК">
+              <!-- Линия связи (y=104) -->
+              <line x1="175" y1="104" x2="310" y2="104" stroke="#2563eb" stroke-width="3" />
+              <line x1="450" y1="104" x2="585" y2="104" stroke="#2563eb" stroke-width="3" />
+              <!-- Нижний общий провод (y=164) -->
+              <line x1="175" y1="164" x2="585" y2="164" stroke="#64748b" stroke-width="2.5" />
+
+              <text x="242" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">Участок А</text>
+              <text x="518" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">Участок Б</text>
+              <text x="380" y="196" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Общий провод 0V / COM</text>
+
+              <!-- Датчик -->
+              <rect x="20" y="42" width="155" height="136" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+              <text x="97" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Датчик PT-101</text>
+              <text x="97" y="88" text-anchor="middle" font-size="10.5" fill="#475569">Выход 4–20 мА</text>
+              <rect x="38" y="122" width="118" height="24" rx="6" fill="#eff6ff" />
+              <text x="97" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Питание 24V OK</text>
+
+              <!-- Клеммник КК-1 (высота увеличена, подписи разнесены выше и ниже оси y=104) -->
+              <rect x="310" y="34" width="140" height="148" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="380" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Клеммник КК-1</text>
+              <text x="380" y="73" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Клемма X1:1</text>
+              <!-- Внутренняя шина сигнала внутри КК-1 по y=104 -->
+              <line x1="330" y1="104" x2="430" y2="104" stroke="#93c5fd" stroke-width="2.5" />
+              <!-- Нижняя плашка вынесена на y=132..154, полностью ниже кружка ТП2 -->
+              <rect x="328" y="132" width="104" height="22" rx="6" fill="#f1f5f9" />
+              <text x="380" y="146.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Промежут. узел</text>
+
+              <!-- ПЛК -->
+              <rect x="585" y="42" width="155" height="136" rx="12" fill="#0f172a" />
+              <text x="662" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Модуль ПЛК AI</text>
+              <text x="662" y="88" text-anchor="middle" font-size="10.5" fill="#94a3b8">Шунт 250 Ом</text>
+              <rect x="602" y="122" width="120" height="24" rx="6" fill="#1e293b" />
+              <text id="miniPlcSvgText" x="662" y="138" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#f87171">Вход: 0.00 mA</text>
+
+              <!-- Интерактивные точки ТП1, ТП2, ТП3 строго на линии y=104 -->
+              <g class="mini-tp cursor-pointer" data-mini-tp="TP1" transform="translate(242, 104)">
+                <circle r="14" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+                <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">ТП1</text>
+              </g>
+              <g class="mini-tp cursor-pointer" data-mini-tp="TP2" transform="translate(380, 104)">
+                <circle r="14" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+                <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">ТП2</text>
+              </g>
+              <g class="mini-tp cursor-pointer" data-mini-tp="TP3" transform="translate(518, 104)">
+                <circle r="14" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+                <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">ТП3</text>
+              </g>
+            </svg>
+            <div class="text-center text-xs text-slate-500 mt-1">
+              Нажмите на контрольную точку <strong>ТП1</strong>, <strong>ТП2</strong> или <strong>ТП3</strong> на схеме для замера напряжения (V DC)
+            </div>
+          </div>
+
+          <!-- Панель мультиметра и выбора решения (5 колонок) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="mini-lcd rounded-2xl p-4 text-white">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-400">
+                <span id="miniMeterPoint">ТОЧКА: НЕ ВЫБРАНА</span>
+                <span>МУЛЬТИМЕТР V DC</span>
+              </div>
+              <div id="miniMeterVal" class="font-mono-tech text-2xl font-bold text-emerald-400 my-1">
+                ---.- V
+              </div>
+              <p id="miniMeterNote" class="text-xs text-slate-300 leading-relaxed">
+                Кликните по точкам ТП1–ТП3 на схеме, чтобы проверить, доходит ли напряжение холостого хода 24.0 В до входа ПЛК.
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700">Выберите диагноз по итогам замеров:</div>
+              <button type="button" data-mini-ans="wrong1" class="mini-ans-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-xs font-semibold text-slate-800 transition cursor-pointer">
+                1. Сгорел датчик PT-101 — требуется замена прибора
+              </button>
+              <button type="button" data-mini-ans="correct" class="mini-ans-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-xs font-semibold text-slate-800 transition cursor-pointer">
+                2. Обрыв на участке Б (между КК-1 и ПЛК) — переобжать клемму X1:1
+              </button>
+              <button type="button" data-mini-ans="wrong2" class="mini-ans-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-xs font-semibold text-slate-800 transition cursor-pointer">
+                3. Неисправен модуль аналогового ввода ПЛК
+              </button>
+            </div>
+
+            <div id="miniFeedback" class="hidden rounded-xl p-3.5 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 5: ИНСТРУМЕНТЫ И КОНТАКТЫ                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-stack" class="tab-section hidden tab-panel-animate space-y-6">
+      <!-- Стек инструментов -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Инструменты и технологии</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="font-bold text-slate-900">Конструкторы и веб-модули</div>
+            <p class="text-slate-600 leading-relaxed">iSpring Suite, iSpring Page, Articulate Storyline &amp; Rise, SCORM, вайбкодинг (интерактивные HTML-модули и тренажёры).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="font-bold text-slate-900">Дизайн, схемы и видео</div>
+            <p class="text-slate-600 leading-relaxed">Adobe Illustrator, Photoshop, Premiere Pro, Audition, OBS Studio, MS PowerPoint, Miro (инфографика и визуализация процессов).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="font-bold text-slate-900">LMS и управление проектами</div>
+            <p class="text-slate-600 leading-relaxed">Websoft, GetCourse, Atlassian Jira, Confluence, Google Workspace, аналитика метрик COR, CSI, NPS.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="font-bold text-slate-900">ИИ и автоматизация</div>
+            <p class="text-slate-600 leading-relaxed">Claude, Gemini, генерация изображений, пайплайны промптов и скрипты Python / PowerShell.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточка контактов с копированием в один клик -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold">Открыта к обсуждению задач и проектов</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Буду рада рассказать о своем опыте подробнее. Санкт-Петербург (удалённый формат, гибрид).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0 no-print">
+            <button
+              type="button"
+              data-copy="@Olga_BB"
+              class="copy-contact-btn px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] text-blue-400 font-semibold">Telegram (нажмите, чтобы скопировать)</div>
+              <div class="font-mono-tech text-sm font-bold text-white mt-0.5">@Olga_BB</div>
+            </button>
+
+            <button
+              type="button"
+              data-copy="saveleva.metod@gmail.com"
+              class="copy-contact-btn px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] text-emerald-400 font-semibold">Электронная почта</div>
+              <div class="font-mono-tech text-sm font-bold text-white mt-0.5">saveleva.metod@gmail.com</div>
+            </button>
+
+            <button
+              type="button"
+              data-copy="+7 (921) 874-46-10"
+              class="copy-contact-btn px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] text-amber-400 font-semibold">Телефон / WhatsApp / TG</div>
+              <div class="font-mono-tech text-sm font-bold text-white mt-0.5">+7 (921) 874-46-10</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>© Ольга Савельева • Ведущий методист-разработчик электронных курсов (IT / AI / L&amp;D)</div>
+      <div>Интерактивное портфолио-приложение</div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ДЕТАЛЬНОГО РАЗБОРА КЕЙСА ==================== -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-7 my-auto tab-panel-animate">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span id="caseModalCategory" class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+            Категория
+          </span>
+          <h3 id="caseModalTitle" class="text-xl font-bold text-slate-900 mt-2">
+            Название кейса
+          </h3>
+        </div>
+        <button id="closeCaseModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" aria-label="Закрыть">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div id="caseModalIllustration" class="rounded-2xl overflow-hidden border border-slate-200">
+          <!-- Фирменная векторная плашка кейса -->
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-1">Задача и аудитория</div>
+            <p id="caseModalTask" class="text-xs sm:text-sm text-slate-800"></p>
+          </div>
+          <div class="bg-emerald-50/70 rounded-xl p-3.5 border border-emerald-200">
+            <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Результат и метрики</div>
+            <p id="caseModalResult" class="text-xs sm:text-sm text-emerald-950 font-medium"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500 mb-1">Методическое решение и визуализация</div>
+          <p id="caseModalSolution" class="text-xs sm:text-sm text-slate-700"></p>
+        </div>
+
+        <div id="caseModalExternalBox" class="hidden pt-1">
+          <a
+            id="caseModalExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs sm:text-sm font-semibold transition"
+          >
+            <span id="caseModalExternalText">Открыть портал с курсами</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div id="caseModalScreenshotWrap" class="hidden pt-1">
+          <div class="text-xs font-bold uppercase text-slate-500 mb-1.5">Примеры материалов</div>
+          <div id="caseModalScreenshot" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+            <!-- Отдельный блок для скриншотов при их наличии -->
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+          <div id="caseModalTools" class="flex flex-wrap gap-1.5"></div>
+          <button id="closeCaseModalFooterBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+            Закрыть кейс
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Скопировано в буфер обмена</span>
+  </div>
+
+  <!-- ==================== ЛОГИКА ИНТЕРАКТИВНОГО ПОРТФОЛИО ==================== -->
+  <script>
+    /**
+     * Ссылка на полную версию тренажёра на GitHub Pages
+     */
+    const GITHUB_SIMULATOR_URL = 'https://saveleva-instr-designer.github.io/plc-simulator/';
+
+    /**
+     * База кейсов портфолио
+     */
+    const PORTFOLIO_CASES = [
+      {
+        id: 'case-product-rpa',
+        category: 'elearning',
+        categoryLabel: 'Электронные курсы и ИИ',
+        title: 'Система продуктового и пользовательского обучения и сертификации',
+        metricBadge: '40 000+ регистраций • CSI 9.0/10',
+        summary: 'Модульная линейка курсов и практическая сертификация для пользователей разного уровня подготовки: от новичков и аналитиков до опытных специалистов.',
+        task: 'Обучить внешних пользователей и партнёров работе со сложным корпоративным продуктом, сегментировать треки по ролям и внедрить объективную сертификацию.',
+        solution: 'Спроектировала образовательную матрицу от базового онбординга до продвинутых тем. Перевела объёмные инструкции и знания экспертов в пошаговые интерактивные уроки, наглядные схемы, практические кейсы и аттестационные задания с критериями оценки.',
+        result: 'Более 40 000 регистраций на курсы, средний индекс удовлетворённости (CSI) — 9 из 10, индекс лояльности (NPS) — 65%.',
+        tools: ['iSpring Suite', 'Adobe Illustrator', 'LMS', 'Аналитика CSI/NPS'],
+        externalUrl: 'https://academy.pix.ru/blocks/vitrina/?view=default&id=3343',
+        externalUrlLabel: 'Открытый портал Академии с бесплатными курсами ↗',
+        svgIllustration: `
+          <svg viewBox="0 0 400 160" class="w-full h-36 bg-slate-900">
+            <rect x="20" y="20" width="110" height="44" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="75" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#93c5fd">1. Диагностика</text>
+            <text x="75" y="53" text-anchor="middle" font-size="8" fill="#cbd5e1">Сегментация ЦА</text>
+            <line x1="130" y1="42" x2="148" y2="42" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="148" y="20" width="110" height="44" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="203" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#93c5fd">2. Треки по ПО</text>
+            <text x="203" y="53" text-anchor="middle" font-size="8" fill="#cbd5e1">Схемы + практика</text>
+            <line x1="258" y1="42" x2="276" y2="42" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="276" y="20" width="104" height="44" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="328" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#6ee7b7">3. Сертификация</text>
+            <text x="328" y="53" text-anchor="middle" font-size="8" fill="#d1fae5">Кейс + оценка</text>
+            <rect x="20" y="84" width="360" height="54" rx="10" fill="#1e293b"/>
+            <text x="40" y="107" font-size="10" font-weight="700" fill="#ffffff">Метрики запуска:</text>
+            <text x="40" y="124" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#34d399">40 000+ учеников • CSI 9.0/10 • NPS 65%</text>
+          </svg>
+        `
+      },
+      {
+        id: 'case-slide-courses',
+        category: 'elearning',
+        categoryLabel: 'Электронные курсы и ИИ',
+        title: 'Интерактивные слайдовые курсы и лонгриды (адаптация, hard и soft skills)',
+        metricBadge: 'COR 85% • CSI 8.6/10',
+        summary: 'Линейка корпоративных электронных курсов в формате microlearning и SCORM: онбординг новичков, обучение внутренним процессам, hard skills и soft skills.',
+        task: 'Закрыть регулярные задачи обучения сотрудников (адаптация в компании, знание внутренних процессов и систем, развитие hard и soft skills) без перегруза теорией и с прозрачной аналитикой в LMS.',
+        solution: 'Проектирую модульные слайдовые курсы и лонгриды с интерактивными схемами, ветвящимися рабочими ситуациями, диалоговыми тренажёрами и проверочными квизами. Адаптирую подачу под целевую аудиторию — от технических специалистов (QA, разработка) до руководителей и команд продаж.',
+        result: 'Средняя доходимость (COR) по корпоративным программам — 85%, оценка удовлетворённости (CSI) — 8.6/10, сокращение времени погружения сотрудников в процессы.',
+        tools: ['iSpring Suite', 'Articulate Rise', 'Websoft LMS', 'Photoshop'],
+        imageBase: 'screen-elearning',
+        preferredExt: 'jpg',
+        svgIllustration: `
+          <svg viewBox="0 0 400 160" class="w-full h-36 bg-blue-950">
+            <rect x="24" y="22" width="352" height="116" rx="12" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="44" y="46" font-size="10" font-weight="700" fill="#93c5fd">Слайдовые модули • Microlearning и SCORM</text>
+            <rect x="44" y="60" width="95" height="58" rx="8" fill="#1e3a8a"/>
+            <circle cx="91" cy="80" r="10" fill="#60a5fa"/>
+            <text x="91" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Адаптация</text>
+            <rect x="152" y="60" width="95" height="58" rx="8" fill="#2563eb"/>
+            <circle cx="199" cy="80" r="10" fill="#fde047"/>
+            <text x="199" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Hard Skills</text>
+            <rect x="260" y="60" width="95" height="58" rx="8" fill="#1e3a8a"/>
+            <circle cx="307" cy="80" r="10" fill="#34d399"/>
+            <text x="307" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Soft Skills</text>
+          </svg>
+        `
+      },
+      {
+        id: 'case-ai-simulator',
+        category: 'elearning',
+        categoryLabel: 'Электронные курсы и ИИ',
+        title: 'Интерактивные веб-тренажёры, HTML-лонгриды и ветвящиеся симуляторы',
+        metricBadge: 'Формат • Вайбкодинг + ИИ',
+        summary: 'Проектирую и собираю с помощью нейросетей интерактивные браузерные модули под задачи бизнеса: от диалоговых тренажёров до технических симуляторов.',
+        task: 'Обеспечить безопасную отработку практических навыков (работа в ПО, диагностика оборудования, регламенты и коммуникации) до выхода сотрудника на реальные задачи.',
+        solution: 'Проектирую методический сценарий, логику ветвления, состояния системы и корректирующую обратную связь, после чего с помощью ИИ (вайбкодинг) собираю автономный HTML-модуль. В качестве примера такого формата во вкладке «Демо-тренажёр» представлен симулятор диагностики контура.',
+        result: 'Быстрый запуск интерактива без ожидания разработки — готовый модуль легко встраивается в LMS или открывается по прямой ссылке.',
+        tools: ['Claude / Gemini', 'Вайбкодинг (HTML-модули)'],
+        svgIllustration: `
+          <svg viewBox="0 0 400 160" class="w-full h-36 bg-slate-900">
+            <rect x="20" y="24" width="112" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="76" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">HTML-лонгриды</text>
+            <text x="76" y="70" text-anchor="middle" font-size="8" fill="#7dd3fc">Схемы и квизы</text>
+
+            <rect x="144" y="24" width="112" height="72" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="200" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Диалоги и кейсы</text>
+            <text x="200" y="70" text-anchor="middle" font-size="8" fill="#c4b5fd">Ветвление шагов</text>
+
+            <rect x="268" y="24" width="112" height="72" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="324" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Симуляторы</text>
+            <text x="324" y="70" text-anchor="middle" font-size="8" fill="#86efac">Алгоритмы и ПО</text>
+
+            <rect x="20" y="108" width="360" height="30" rx="8" fill="#0f172a" stroke="#334155"/>
+            <text x="200" y="127" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4ade80">СБОРКА ЧЕРЕЗ ИИ (ВАЙБКОДИНГ) • ЗАПУСК В БРАУЗЕРЕ И LMS</text>
+          </svg>
+        `
+      },
+      {
+        id: 'case-tech-video',
+        category: 'video',
+        categoryLabel: 'Видео и скринкасты',
+        title: 'Серия технических видеокурсов и скринкастов (QA, Python, Unix, React)',
+        metricBadge: 'Микро-уроки 5–10 мин + практика',
+        summary: 'Сценарии, запись демо работы в ПО, монтаж и связка видеоуроков с опорными конспектами и проверочными заданиями.',
+        task: 'Упаковать прикладные инженерные и ИТ-навыки (тестирование веб-приложений, работа в Unix, основы Python и React) в динамичный формат для асинхронного обучения.',
+        solution: 'Разбила сложные темы на короткие тематические скринкасты по 5–10 минут, подготовила раскадровки с акцентами на интерфейсе, выполнила монтаж и чистку звука, дополнила каждый урок тестом и конспектом.',
+        result: 'Высокая вовлечённость за счёт дробления на микро-модули и немедленного закрепления на практических заданиях.',
+        tools: ['Adobe Premiere Pro', 'Adobe Audition', 'OBS Studio'],
+        imageBase: 'screen-video',
+        preferredExt: 'jpg',
+        svgIllustration: `
+          <svg viewBox="0 0 400 160" class="w-full h-36 bg-slate-800">
+            <rect x="30" y="20" width="340" height="96" rx="10" fill="#0f172a" stroke="#475569"/>
+            <circle cx="200" cy="68" r="20" fill="#2563eb"/>
+            <polygon points="195,59 211,68 195,77" fill="#ffffff"/>
+            <rect x="30" y="124" width="340" height="16" rx="6" fill="#1e293b"/>
+            <rect x="30" y="124" width="210" height="16" rx="6" fill="#3b82f6"/>
+            <text x="350" y="135" text-anchor="end" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#cbd5e1">06:45 / 10:00</text>
+          </svg>
+        `
+      },
+      {
+        id: 'case-robotics-offline',
+        category: 'offline',
+        categoryLabel: 'Офлайн-обучение',
+        title: 'Технические программы и методические пособия по робототехнике (RU / EN)',
+        metricBadge: '300+ школ и клубов • 7 стран',
+        summary: 'Учебно-методические комплексы, рабочие тетради и регламенты международных олимпиад.',
+        task: 'Создать масштабируемую систему обучения робототехнике, электронике и программированию для преподавателей и учеников в России и за рубежом.',
+        solution: 'Разработала пошаговые методические руководства, наглядные схемы подключения датчиков и приводов, практические кейсы и критерии оценки для соревнований на русском и английском языках.',
+        result: 'Программы успешно масштабированы и внедрены более чем в 300 клубах и государственных школах в 7 странах мира.',
+        tools: ['Adobe Illustrator', 'Adobe Acrobat', 'Miro', 'Английский язык'],
+        imageBase: 'screen-robotics',
+        preferredExt: 'png',
+        svgIllustration: `
+          <svg viewBox="0 0 400 160" class="w-full h-36 bg-emerald-950">
+            <rect x="24" y="22" width="165" height="116" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="40" y="48" font-size="10" font-weight="700" fill="#6ee7b7">Методический комплекс</text>
+            <text x="40" y="68" font-size="8.5" fill="#d1fae5">• Сопроводительные материалы</text>
+            <text x="40" y="84" font-size="8.5" fill="#d1fae5">• Сценарии практикумов</text>
+            <text x="40" y="100" font-size="8.5" fill="#d1fae5">• Версии на RU и EN</text>
+            <rect x="206" y="22" width="170" height="116" rx="10" fill="#022c22" stroke="#34d399" stroke-width="1.5"/>
+            <text x="291" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#34d399">300+</text>
+            <text x="291" y="86" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">образовательных площадок</text>
+            <text x="291" y="104" text-anchor="middle" font-size="9" fill="#a7f3d0">в 7 странах мира</text>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * Этапы AI-пайплайна для вкладки «ИИ и вайбкодинг»
+     */
+    const AI_PIPELINE_STEPS = [
+      {
+        stepNum: 'Этап 01',
+        title: 'Декомпозиция регламентов и материалов от экспертов',
+        subtitle: 'От сырых материалов к структуре модуля',
+        input: 'Конспекты и расшифровки встреч с экспертами и руководителями, внутренние регламенты, презентации и базы знаний в PDF/Confluence.',
+        process: 'Пропускаю массив исходного текста через цепочку системных промптов: выделяю ключевые понятия, логические зависимости, типичные ошибки новичков и формирую матрицу образовательных результатов.',
+        output: 'Структурированный план курса, глоссарий и сценарий модуля за 1–2 дня вместо недели ручного разбора.',
+        tools: ['Claude / Gemini', 'Confluence']
+      },
+      {
+        stepNum: 'Этап 02',
+        title: 'Генерация практических кейсов и аттестационных тестов',
+        subtitle: 'Проверка понимания вместо угадывания',
+        input: 'Матрица компетенций и целевые действия сотрудника/пользователя на рабочем месте.',
+        process: 'Проектирую промпты для генерации ситуационных задач с правдоподобными дистракторами (типовыми ошибками из практики) и корректирующей обратной связью под каждый неверный вариант ответа.',
+        output: 'Банк вариативных аттестационных вопросов и ветвящихся диалогов для iSpring Suite или LMS.',
+        tools: ['Claude / Gemini', 'iSpring Suite']
+      },
+      {
+        stepNum: 'Этап 03',
+        title: 'Вайбкодинг интерактивных HTML-тренажёров и лонгридов',
+        subtitle: 'Сборка симуляторов без ожидания разработки',
+        input: 'Сценарий тренажёра, логика состояний (например, показания приборов в разных режимах) и векторная схема.',
+        process: 'Итеративно собираю и отлаживаю с помощью нейросетей автономные интерактивные HTML-модули: тренажёры диагностики, калькуляторы режимов, интерактивные лонгриды с проверкой гипотез в браузере.',
+        output: 'Готовый интерактивный веб-продукт, который легко встраивается в LMS или открывается по прямой ссылке.',
+        tools: ['Claude / Gemini', 'Вайбкодинг (HTML-модули)']
+      },
+      {
+        stepNum: 'Этап 04',
+        title: 'Генерация визуала и скрипты пакетной автоматизации',
+        subtitle: 'Ускорение оформления и вёрстки',
+        input: 'Сценарий слайдового курса, набор иллюстраций и корпоративный шаблон презентации.',
+        process: 'Генерирую иллюстрации и визуальные элементы в едином стиле, а для рутинных операций в презентациях использую скрипты на Python / PowerShell (пакетная замена иконок, пересборка графики).',
+        output: 'Единый визуальный стиль курса и кратное сокращение ручной рутины при сборке материалов.',
+        tools: ['Генерация изображений в ИИ', 'Python / PowerShell', 'Adobe Illustrator']
+      }
+    ];
+
+    // ==================== ИНИЦИАЛИЗАЦИЯ И СОБЫТИЯ ====================
+
+    function exportPortfolioPdf() {
+      // Раскрываем все разделы на момент печати, чтобы в PDF попало всё портфолио целиком
+      const activeSection = document.querySelector('.tab-section:not(.hidden)');
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.remove('hidden'));
+
+      const restoreTabs = () => {
+        document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
+        if (activeSection) {
+          activeSection.classList.remove('hidden');
+        }
+        window.removeEventListener('afterprint', restoreTabs);
+      };
+
+      window.addEventListener('afterprint', restoreTabs);
+
+      try {
+        window.print();
+      } catch (e) {
+        // Игнорируем ограничения песочницы
+      }
+
+      // Если страница открыта во встроенном окне предпросмотра, где системное окно печати блокируется
+      if (window.self !== window.top) {
+        restoreTabs();
+        showToast('В окне предпросмотра печать ограничена браузером — на GitHub Pages или по Ctrl+P (Cmd+P) сохранится в PDF');
+      }
+    }
+
+    function initPortfolio() {
+      setupGitHubSimulatorLink();
+      bindNavigation();
+      renderCases('all');
+      bindCaseFilters();
+      bindCaseModal();
+      renderAiPipeline(0);
+      bindMiniTrainer();
+      bindCopyContacts();
+    }
+
+    function setupGitHubSimulatorLink() {
+      const linkBtn = document.getElementById('fullSimulatorLinkBtn');
+      const hintEl = document.getElementById('githubLinkHint');
+
+      if (GITHUB_SIMULATOR_URL && GITHUB_SIMULATOR_URL.trim() !== '') {
+        linkBtn.href = GITHUB_SIMULATOR_URL.trim();
+        hintEl.textContent = 'Откроется в новой вкладке на GitHub Pages';
+      } else {
+        linkBtn.removeAttribute('target');
+        linkBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('miniTrainerBox').scrollIntoView({ behavior: 'smooth' });
+          showToast('Пройдите интерактивную проверку контура ниже');
+        });
+      }
+    }
+
+    function bindNavigation() {
+      const switchTab = (tabName) => {
+        // Переключаем видимость секций
+        document.querySelectorAll('.tab-section').forEach((sec) => {
+          sec.classList.add('hidden');
+        });
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) {
+          target.classList.remove('hidden');
+        }
+
+        // Обновляем активный стиль кнопок в шапке
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-tab') === tabName;
+          if (tabName === 'demo' && btn.getAttribute('data-tab') === 'demo') {
+            btn.className = 'nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-blue-600 text-white shadow-xs flex items-center gap-1.5';
+          } else if (btn.getAttribute('data-tab') === 'demo') {
+            btn.className = 'nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5';
+          } else {
+            btn.className = isCurrent
+              ? 'nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white shadow-xs'
+              : 'nav-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.nav-tab-btn, .nav-tab-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+    }
+
+    // ==================== КЕЙСЫ И ФИЛЬТРЫ ====================
+
+    /**
+     * Формирует список возможных имён файла с учётом регистра и расширений на GitHub Pages
+     */
+    function getImageCandidates(baseName, preferredExt) {
+      const exts = preferredExt === 'png'
+        ? ['png', 'jpg', 'PNG', 'JPG', 'jpeg', 'JPEG', 'png.png', 'jpg.png']
+        : ['jpg', 'png', 'JPG', 'PNG', 'jpeg', 'JPEG', 'jpg.png', 'png.png'];
+      return exts.map((ext) => `${baseName}.${ext}`);
+    }
+
+    /**
+     * Последовательно проверяет варианты расширения файла; если файл отсутствует — аккуратно скрывает блок скриншота
+     */
+    function handleCaseImageError(imgEl) {
+      const remaining = (imgEl.dataset.fallbacks || '').split('|').filter(Boolean);
+      if (remaining.length > 0) {
+        const nextSrc = remaining.shift();
+        imgEl.dataset.fallbacks = remaining.join('|');
+        imgEl.src = nextSrc;
+        return;
+      }
+
+      const wrapper = imgEl.closest('.case-screenshot-wrap');
+      if (wrapper) {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Рендерит отдельный блок скриншота (только если у кейса указан файл изображения)
+     */
+    function renderCaseScreenshot(item, isModal) {
+      if (!item.imageBase) {
+        return '';
+      }
+
+      const candidates = getImageCandidates(item.imageBase, item.preferredExt);
+      const initialSrc = candidates[0];
+      const fallbackList = candidates.slice(1).join('|');
+
+      if (isModal) {
+        return `
+          <div class="case-screenshot-wrap relative bg-slate-100">
+            <img
+              src="${initialSrc}"
+              data-fallbacks="${fallbackList}"
+              alt="${item.title}"
+              title="Нажмите, чтобы открыть скриншот в полном размере"
+              onclick="window.open(this.src, '_blank')"
+              class="w-full max-h-[460px] object-contain mx-auto p-2 cursor-zoom-in"
+              onerror="handleCaseImageError(this)"
+            />
+            <div class="px-3.5 py-2 bg-white text-xs text-slate-600 flex items-center justify-between border-t border-slate-200">
+              <span>Фрагменты учебных материалов</span>
+              <span class="text-blue-600 font-semibold">Открыть в полном размере ↗</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div
+          data-open-case-img="${item.id}"
+          class="case-screenshot-wrap mt-2 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-pointer group/preview"
+          title="Нажмите, чтобы открыть разбор кейса и рассмотреть материалы крупнее"
+        >
+          <img
+            src="${initialSrc}"
+            data-fallbacks="${fallbackList}"
+            alt="${item.title}"
+            class="w-full h-36 object-contain p-1.5 transition duration-200 group-hover/preview:scale-[1.01]"
+            loading="lazy"
+            onerror="handleCaseImageError(this)"
+          />
+          <div class="px-3 py-1.5 bg-white border-t border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
+            <span>Пример материалов</span>
+            <span class="text-blue-600 font-semibold">Увеличить ↗</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCases(filterCategory) {
+      const grid = document.getElementById('casesGrid');
+      grid.innerHTML = '';
+
+      const filtered = filterCategory === 'all'
+        ? PORTFOLIO_CASES
+        : PORTFOLIO_CASES.filter((item) => item.category === filterCategory);
+
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-300 transition overflow-hidden flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <div class="border-b border-slate-100">
+              ${item.svgIllustration}
+            </div>
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">
+                  ${item.categoryLabel}
+                </span>
+                <span class="text-[11px] font-mono-tech font-semibold text-emerald-700">
+                  ${item.metricBadge}
+                </span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ${item.summary}
+              </p>
+              ${item.externalUrl ? `
+                <div class="pt-0.5">
+                  <a
+                    href="${item.externalUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-lg transition"
+                  >
+                    <span>${item.externalUrlLabel || 'Открыть пример курсов ↗'}</span>
+                  </a>
+                </div>
+              ` : ''}
+              ${renderCaseScreenshot(item, false)}
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1">
+              ${item.tools.slice(0, 2).map((t) => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t}</span>`).join('')}
+            </div>
+            <button
+              type="button"
+              data-open-case="${item.id}"
+              class="text-xs font-bold text-blue-600 hover:text-blue-800 whitespace-nowrap cursor-pointer flex items-center gap-1"
+            >
+              <span>Разбор кейса</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-open-case]').addEventListener('click', () => openCaseModal(item));
+        const previewBox = card.querySelector('[data-open-case-img]');
+        if (previewBox) {
+          previewBox.addEventListener('click', () => openCaseModal(item));
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function bindCaseFilters() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-900 text-white'
+              : 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          renderCases(filter);
+        });
+      });
+    }
+
+    function openCaseModal(caseItem) {
+      document.getElementById('caseModalCategory').textContent = caseItem.categoryLabel;
+      document.getElementById('caseModalTitle').textContent = caseItem.title;
+      document.getElementById('caseModalIllustration').innerHTML = caseItem.svgIllustration;
+      document.getElementById('caseModalTask').textContent = caseItem.task;
+      document.getElementById('caseModalResult').textContent = caseItem.result;
+      document.getElementById('caseModalSolution').textContent = caseItem.solution;
+
+      const screenshotWrap = document.getElementById('caseModalScreenshotWrap');
+      const screenshotBox = document.getElementById('caseModalScreenshot');
+      if (caseItem.imageBase) {
+        screenshotBox.innerHTML = renderCaseScreenshot(caseItem, true);
+        screenshotWrap.classList.remove('hidden');
+      } else {
+        screenshotBox.innerHTML = '';
+        screenshotWrap.classList.add('hidden');
+      }
+
+      const extBox = document.getElementById('caseModalExternalBox');
+      const extLink = document.getElementById('caseModalExternalLink');
+      const extText = document.getElementById('caseModalExternalText');
+      if (caseItem.externalUrl) {
+        extLink.href = caseItem.externalUrl;
+        extText.textContent = caseItem.externalUrlLabel || 'Открыть портал с курсами';
+        extBox.classList.remove('hidden');
+      } else {
+        extBox.classList.add('hidden');
+      }
+
+      const toolsBox = document.getElementById('caseModalTools');
+      toolsBox.innerHTML = caseItem.tools
+        .map((t) => `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${t}</span>`)
+        .join('');
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function bindCaseModal() {
+      const modal = document.getElementById('caseModal');
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+      document.getElementById('closeCaseModalBtn').addEventListener('click', close);
+      document.getElementById('closeCaseModalFooterBtn').addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+    }
+
+    // ==================== ИНТЕРАКТИВНЫЙ AI-ПАЙПЛАЙН ====================
+
+    function renderAiPipeline(activeIndex) {
+      const listEl = document.getElementById('aiStepsList');
+      const detailEl = document.getElementById('aiStepDetailCard');
+      listEl.innerHTML = '';
+
+      AI_PIPELINE_STEPS.forEach((step, idx) => {
+        const isSelected = idx === activeIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'p-4 rounded-2xl border border-blue-400 bg-blue-600/20 text-left transition cursor-pointer'
+          : 'p-4 rounded-2xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-left transition cursor-pointer';
+
+        btn.innerHTML = `
+          <div class="text-[11px] font-mono-tech font-bold ${isSelected ? 'text-blue-300' : 'text-slate-400'}">${step.stepNum}</div>
+          <div class="font-bold text-sm text-white mt-0.5">${step.title}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${step.subtitle}</div>
+        `;
+
+        btn.addEventListener('click', () => renderAiPipeline(idx));
+        listEl.appendChild(btn);
+      });
+
+      const current = AI_PIPELINE_STEPS[activeIndex];
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
+            <div>
+              <span class="text-xs font-mono-tech text-blue-400 font-bold">${current.stepNum}</span>
+              <h3 class="text-lg font-bold text-white">${current.title}</h3>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">1. Что на входе</div>
+              <p class="text-slate-200">${current.input}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80">
+              <div class="text-[11px] font-bold uppercase text-blue-400 mb-1">2. Как работает пайплайн</div>
+              <p class="text-slate-200 leading-relaxed">${current.process}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-700/50">
+              <div class="text-[11px] font-bold uppercase text-emerald-400 mb-1">3. Результат на выходе</div>
+              <p class="text-emerald-100 font-medium">${current.output}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-slate-700 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400">Инструменты этапа:</span>
+          ${current.tools.map((t) => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-blue-300 font-mono-tech text-xs border border-slate-700">${t}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== ВСТРОЕННЫЙ МИНИ-ТРЕНАЖЁР ====================
+
+    function bindMiniTrainer() {
+      let measured = false;
+
+      const readings = {
+        TP1: {
+          label: 'ТОЧКА: ТП1 (УЧАСТОК А)',
+          val: '24.0 V',
+          color: 'text-amber-400',
+          note: 'Напряжение холостого хода 24.0 В есть — датчик PT-101 исправен, участок А целостный.'
+        },
+        TP2: {
+          label: 'ТОЧКА: ТП2 (КЛЕММНИК КК-1)',
+          val: '24.0 V',
+          color: 'text-amber-400',
+          note: 'Потенциал 24.0 В доходит до клеммника КК-1 без потерь.'
+        },
+        TP3: {
+          label: 'ТОЧКА: ТП3 (УЧАСТОК Б → ПЛК)',
+          val: '0.00 V',
+          color: 'text-red-400',
+          note: 'Отклонение! После клеммника КК-1 напряжение падает до 0.00 В — обрыв на участке Б.'
+        }
+      };
+
+      document.querySelectorAll('.mini-tp').forEach((node) => {
+        node.addEventListener('click', () => {
+          const tp = node.getAttribute('data-mini-tp');
+          const r = readings[tp];
+          if (!r) return;
+          measured = true;
+
+          document.querySelectorAll('.mini-tp circle').forEach((c) => {
+            c.setAttribute('stroke', '#2563eb');
+            c.setAttribute('fill', '#ffffff');
+          });
+          const circle = node.querySelector('circle');
+          circle.setAttribute('stroke', '#f59e0b');
+          circle.setAttribute('fill', '#fef3c7');
+
+          document.getElementById('miniMeterPoint').textContent = r.label;
+          const valEl = document.getElementById('miniMeterVal');
+          valEl.textContent = r.val;
+          valEl.className = `font-mono-tech text-2xl font-bold my-1 ${r.color}`;
+          document.getElementById('miniMeterNote').textContent = r.note;
+        });
+      });
+
+      document.querySelectorAll('.mini-ans-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ans = btn.getAttribute('data-mini-ans');
+          const fb = document.getElementById('miniFeedback');
+          fb.classList.remove('hidden');
+
+          if (!measured) {
+            fb.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-amber-50 border border-amber-300 text-amber-950';
+            fb.textContent = 'Сначала выполните хотя бы один замер в точках ТП1–ТП3 на схеме, чтобы не менять исправные узлы наугад.';
+            return;
+          }
+
+          if (ans === 'correct') {
+            fb.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 font-medium';
+            fb.textContent = '✓ Верно! В точках ТП1 и ТП2 напряжение 24.0 В присутствует, а в ТП3 пропадает — значит, обрыв произошёл на выходе клеммника КК-1 (участок Б). Контур восстановлен без лишних затрат!';
+            const plcText = document.getElementById('miniPlcSvgText');
+            plcText.textContent = 'Вход: 4.00 mA';
+            plcText.setAttribute('fill', '#4ade80');
+          } else if (ans === 'wrong1') {
+            fb.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-red-50 border border-red-300 text-red-950';
+            fb.textContent = '✕ Датчик исправен: замер в точке ТП1 показывает 24.0 В — сигнал доходит до клеммника КК-1. Проверьте точку ТП3 после клеммника.';
+          } else {
+            fb.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-red-50 border border-red-300 text-red-950';
+            fb.textContent = '✕ ПЛК исправен: до его входа сигнал просто не доходит (0.00 В в точке ТП3). Замена контроллера привела бы к лишним расходам.';
+          }
+        });
+      });
+
+      document.getElementById('resetMiniTrainerBtn').addEventListener('click', () => {
+        measured = false;
+        document.querySelectorAll('.mini-tp circle').forEach((c) => {
+          c.setAttribute('stroke', '#2563eb');
+          c.setAttribute('fill', '#ffffff');
+        });
+        document.getElementById('miniMeterPoint').textContent = 'ТОЧКА: НЕ ВЫБРАНА';
+        const valEl = document.getElementById('miniMeterVal');
+        valEl.textContent = '---.- V';
+        valEl.className = 'font-mono-tech text-2xl font-bold text-emerald-400 my-1';
+        document.getElementById('miniMeterNote').textContent =
+          'Кликните по точкам ТП1–ТП3 на схеме, чтобы проверить, доходит ли напряжение холостого хода 24.0 В до входа ПЛК.';
+        document.getElementById('miniFeedback').classList.add('hidden');
+        const plcText = document.getElementById('miniPlcSvgText');
+        plcText.textContent = 'Вход: 0.00 mA';
+        plcText.setAttribute('fill', '#f87171');
+      });
+    }
+
+    // ==================== КОПИРОВАНИЕ КОНТАКТОВ ====================
+
+    function bindCopyContacts() {
+      document.querySelectorAll('.copy-contact-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          const tempInput = document.createElement('textarea');
+          tempInput.value = textToCopy;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Скопировано: ${textToCopy}`);
+          } catch (err) {
+            showToast(`Контакт: ${textToCopy}`);
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', initPortfolio);
+  </script>
+</body>
+</html>
